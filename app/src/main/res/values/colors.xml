@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="orange">#FABB08</color>
+    <color name="background_gray">#F2F2F2F2</color>
+    <color name="card_background">#FFFFFFFF</color>
+    <color name="text_primary">#FF000000</color>
+    <color name="text_secondary">#FF707070</color>
+    <color name="material_dynamic_neutral20">#FF000000</color>
+    <color name="red">#F44336</color>
+    <color name="green">#4CAF50</color>
+    <!-- Add missing colors for theme compatibility -->
+    <color name="colorOnSurface">#FF000000</color>
+    <color name="colorOnSurfaceVariant">#FF707070</color>
+
+    <color name="material_dynamic_neutral40">#FF605D64</color>
+    <color name="material_dynamic_neutral60">#FF938F96</color>
+    <color name="dark_surface">#121212</color>
+    <color name="dark_status">#000000</color>
+    <color name="dark_text_secondary">#B3FFFFFF</color>
+
+    <!-- For dark theme (will be in values-night) -->
+    <color name="dark_on_surface">#FFFFFF</color>
+    <color name="dark_on_surface_variant">#B3FFFFFF</color>
+
+</resources>

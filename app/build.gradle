@@ -1,0 +1,73 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.rakesh.files'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.rakesh.files"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+
+    // Core AndroidX libraries
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    implementation libs.swiperefreshlayout
+
+    // UI Components
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+    // Image loading
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+
+    // File handling utilities
+    implementation 'commons-io:commons-io:2.15.1'
+
+    // FTP Support (most stable)
+    implementation 'commons-net:commons-net:3.10.0'
+
+    // SMB Support (Windows Shared Folders)
+    implementation 'eu.agno3.jcifs:jcifs-ng:2.1.9'
+
+    // FTP Server
+//    implementation 'org.apache.ftpserver:ftpserver-core:1.1.1'
+//    implementation 'org.apache.ftpserver:ftpserver-deprecated:1.1.1'
+//    implementation 'org.apache.ftpserver:ftpserver-ftplet:1.1.1'
+
+    // Network utilities
+    implementation 'commons-net:commons-net:3.10.0'
+
+    // Testing libraries
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}

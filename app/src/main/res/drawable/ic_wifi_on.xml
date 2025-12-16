@@ -1,0 +1,39 @@
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- Light Green Gradient -->
+    <defs>
+        <linearGradient id="gradLightGreen" x1="0" y1="0" x2="24" y2="24">
+            <stop offset="0%" stop-color="#A8F3C4"/>  <!-- Mint Green -->
+            <stop offset="100%" stop-color="#64D88A"/> <!-- Soft Green -->
+        </linearGradient>
+    </defs>
+
+    <!-- Center Circle -->
+    <circle
+        cx="12" cy="18" r="1"
+        fill="url(#gradLightGreen)"/>
+
+    <!-- Small arc -->
+    <path
+        d="M9.17 15.17C10.23 14.11 11.77 14.11 12.83 15.17"
+        stroke="url(#gradLightGreen)"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+    <!-- Middle arc -->
+    <path
+        d="M6.34 12.34C8.79 9.88 13.21 9.88 15.66 12.34"
+        stroke="url(#gradLightGreen)"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+    <!-- Outer arc -->
+    <path
+        d="M3.5 9.5C7.9 5.1 16.1 5.1 20.5 9.5"
+        stroke="url(#gradLightGreen)"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>

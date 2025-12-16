@@ -1,0 +1,23 @@
+<resources>
+    <!-- Margins -->
+    <dimen name="header_margin_top">52dp</dimen>
+    <dimen name="header_margin_horizontal">24dp</dimen>
+    <dimen name="content_margin_horizontal">24dp</dimen>
+    <dimen name="content_margin_vertical">16dp</dimen>
+    <dimen name="item_margin">8dp</dimen>
+    <dimen name="item_inner_margin">16dp</dimen>
+
+    <!-- Sizes -->
+    <dimen name="header_height">36dp</dimen>
+    <dimen name="icon_size_large">48dp</dimen>
+    <dimen name="icon_size_medium">48dp</dimen>
+    <dimen name="icon_padding">12dp</dimen>
+    <dimen name="card_height">150dp</dimen>
+    <dimen name="card_corner_radius">12dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+
+    <!-- Text -->
+    <dimen name="text_margin_vertical_small">4dp</dimen>
+    <dimen name="text_margin_vertical_medium">8dp</dimen>
+    <dimen name="text_margin_horizontal">16dp</dimen>
+</resources>

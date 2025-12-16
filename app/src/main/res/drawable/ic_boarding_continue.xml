@@ -1,0 +1,53 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="122dp"
+    android:height="122dp"
+    android:viewportWidth="122"
+    android:viewportHeight="122">
+
+    <!-- Main Gradient Circle (Mint → Aqua → Purple) -->
+    <path
+        android:pathData="M61,61m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="20"
+                android:startY="20"
+                android:endX="110"
+                android:endY="110"
+                android:type="linear">
+
+                <item android:offset="0.0" android:color="#FF6EE7B7"/>   <!-- Mint -->
+                <item android:offset="0.5" android:color="#FF3ABFEF"/>   <!-- Aqua -->
+                <item android:offset="1.0" android:color="#FF7C3AED"/>   <!-- Purple -->
+
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Outer Glow Rings -->
+    <path
+        android:pathData="M61,61m-42.75,0a42.75,42.75 0,1 1,85.5 0a42.75,42.75 0,1 1,-85.5 0"
+        android:strokeWidth="0.6"
+        android:fillColor="#00000000"
+        android:strokeColor="#803ABFEF"/>
+
+    <path
+        android:pathData="M61,61m-51.85,0a51.85,51.85 0,1 1,103.7 0a51.85,51.85 0,1 1,-103.7 0"
+        android:strokeWidth="0.4"
+        android:fillColor="#00000000"
+        android:strokeColor="#706EE7B7"/>
+
+    <path
+        android:pathData="M61,61m-60.9,0a60.9,60.9 0,1 1,121.8 0a60.9,60.9 0,1 1,-121.8 0"
+        android:strokeWidth="0.3"
+        android:fillColor="#00000000"
+        android:strokeColor="#607C3AED"/>
+
+    <!-- Arrow -->
+    <group>
+        <clip-path android:pathData="M49,49h24v24h-24z"/>
+        <path
+            android:pathData="M66.21,59.47L59.51,52.77L61.28,51L71,60.72L61.28,70.44L59.51,68.68L66.21,61.97H51V59.47H66.21Z"
+            android:fillColor="#FFFFFF"/>
+    </group>
+</vector>

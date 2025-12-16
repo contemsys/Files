@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Server Body -->
+    <path
+        android:fillColor="#A8C8FF"
+        android:pathData="M8,10h32v10h-32z" />
+
+    <path
+        android:fillColor="#8BB8FF"
+        android:pathData="M8,20h32v10h-32z" />
+
+    <!-- Bottom Panel -->
+    <path
+        android:fillColor="#76A7FF"
+        android:pathData="M8,30h32v8h-32z" />
+
+    <!-- Server Lights -->
+    <path
+        android:fillColor="#6DF2C2"
+        android:pathData="M12,13a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+
+    <path
+        android:fillColor="#FFE47A"
+        android:pathData="M12,23a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+
+    <path
+        android:fillColor="#FF8F8F"
+        android:pathData="M12,33a2,2 0 1,0 4,0a2,2 0 1,0 -4,0" />
+
+    <!-- FTP Arrow (Upload/Download Indicator) -->
+    <path
+        android:fillColor="#4CE2C3"
+        android:pathData="M28,18l4,-4l4,4h-3v6h-2v-6z"/>
+
+    <path
+        android:fillColor="#4CE2C3"
+        android:pathData="M28,27l4,4l4,-4h-3v-6h-2v6z"/>
+</vector>

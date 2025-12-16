@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_splash_gradient"
+    tools:context=".activities.NetworkActivity">
+
+    <!-- ===================================================== -->
+    <!--                      HEADER BAR                       -->
+    <!-- ===================================================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/network_head"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/network_page_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Network"
+            android:textColor="@color/material_dynamic_neutral20"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/network_search"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageButton
+            android:id="@+id/network_search"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_search"
+            android:src="@drawable/ic_search"
+            android:padding="12dp"
+            android:contentDescription="@string/search"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <!-- ===================================================== -->
+    <!--                 LOCAL NETWORK CARD                    -->
+    <!-- ===================================================== -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_local_network"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="20dp"
+        android:foreground="?attr/selectableItemBackground"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="4dp"
+        app:layout_constraintTop_toBottomOf="@id/network_head"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/icon_local"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/ic_local_network"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/local_arrow"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/ic_right"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/icon_local"
+                app:layout_constraintBottom_toBottomOf="@id/icon_local" />
+
+            <TextView
+                android:id="@+id/local_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Local Network"
+                android:maxLines="1"
+                android:textStyle="bold"
+                android:textColor="#222"
+                android:textSize="18sp"
+                app:layout_constraintStart_toEndOf="@id/icon_local"
+                app:layout_constraintEnd_toStartOf="@id/local_arrow"
+                android:layout_marginStart="12dp"
+                app:layout_constraintTop_toTopOf="@id/icon_local" />
+
+            <TextView
+                android:id="@+id/local_device_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Online"
+                android:textColor="#4CAF50"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="@id/local_title"
+                app:layout_constraintTop_toBottomOf="@id/local_title"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/local_device_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 devices"
+                android:textColor="#2196F3"
+                android:textSize="14sp"
+                app:layout_constraintStart_toEndOf="@id/local_device_status"
+                app:layout_constraintTop_toTopOf="@id/local_device_status"
+                android:layout_marginStart="10dp" />
+
+            <!-- DEVICE LIST -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/local_device_list"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/local_device_count"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="10dp" />
+
+            <!-- TRANSFER LIST -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/local_transfer_list"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/local_device_list"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="10dp"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+
+    <!-- ===================================================== -->
+    <!--                 WIFI DIRECT CARD                      -->
+    <!-- ===================================================== -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_wifi_direct"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="16dp"
+        android:foreground="?attr/selectableItemBackground"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="4dp"
+        app:layout_constraintTop_toBottomOf="@id/card_local_network"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/icon_wifi_direct"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/ic_wifi_direct"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/wifi_direct_arrow"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_right"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/icon_wifi_direct"
+                app:layout_constraintBottom_toBottomOf="@id/icon_wifi_direct" />
+
+            <TextView
+                android:id="@+id/wifi_direct_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Wi-Fi Direct"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="#222"
+                android:maxLines="1"
+                android:layout_marginStart="12dp"
+                app:layout_constraintStart_toEndOf="@id/icon_wifi_direct"
+                app:layout_constraintEnd_toStartOf="@id/wifi_direct_arrow"
+                app:layout_constraintTop_toTopOf="@id/icon_wifi_direct" />
+
+            <TextView
+                android:id="@+id/wifi_direct_sub"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Fast wireless transfer"
+                android:textColor="#777"
+                android:textSize="14sp"
+                android:maxLines="1"
+                app:layout_constraintStart_toStartOf="@id/wifi_direct_title"
+                app:layout_constraintTop_toBottomOf="@id/wifi_direct_title"
+                android:layout_marginTop="3dp" />
+
+            <LinearLayout
+                android:id="@+id/wifi_direct_status_layout"
+                android:orientation="horizontal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintStart_toStartOf="@id/wifi_direct_title"
+                app:layout_constraintTop_toBottomOf="@id/wifi_direct_sub">
+
+                <View
+                    android:id="@+id/wifi_direct_status_dot"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:background="@drawable/bg_status_stopped"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/wifi_direct_status_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Offline"
+                    android:textColor="#E53935"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/wifi_direct_transfer_list"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginTop="10dp"
+                app:layout_constraintTop_toBottomOf="@id/wifi_direct_status_layout"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/wifi_direct_info"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Tap to enable Wi-Fi Direct"
+                android:textColor="#777"
+                android:textSize="14sp"
+                android:layout_marginTop="6dp"
+                app:layout_constraintTop_toBottomOf="@id/wifi_direct_transfer_list"
+                app:layout_constraintStart_toStartOf="@id/wifi_direct_title"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+
+    <!-- ===================================================== -->
+    <!--                       FTP CARD                        -->
+    <!-- ===================================================== -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_ftp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="20dp"
+        android:foreground="?attr/selectableItemBackground"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="4dp"
+        app:layout_constraintTop_toBottomOf="@id/card_wifi_direct"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/icon_ftp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/ic_ftp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/ftp_arrow"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_right"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/icon_ftp"
+                app:layout_constraintBottom_toBottomOf="@id/icon_ftp" />
+
+            <TextView
+                android:id="@+id/ftp_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="FTP Server"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="#222"
+                android:maxLines="1"
+                android:layout_marginStart="12dp"
+                app:layout_constraintStart_toEndOf="@id/icon_ftp"
+                app:layout_constraintEnd_toStartOf="@id/ftp_arrow"
+                app:layout_constraintTop_toTopOf="@id/icon_ftp" />
+
+            <TextView
+                android:id="@+id/ftp_sub"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Connect from PC / Laptop"
+                android:textColor="#777"
+                android:textSize="14sp"
+                android:maxLines="1"
+                app:layout_constraintTop_toBottomOf="@id/ftp_title"
+                app:layout_constraintStart_toStartOf="@id/ftp_title"
+                android:layout_marginTop="3dp" />
+
+            <LinearLayout
+                android:id="@+id/ftp_status_layout"
+                android:orientation="horizontal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:layout_constraintStart_toStartOf="@id/ftp_title"
+                app:layout_constraintTop_toBottomOf="@id/ftp_sub">
+
+                <View
+                    android:id="@+id/ftp_status_dot"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:background="@drawable/bg_status_stopped"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/ftp_status_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Stopped"
+                    android:textColor="#D32F2F"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/ftp_transfer_list"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginTop="10dp"
+                app:layout_constraintTop_toBottomOf="@id/ftp_status_layout"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/ftp_info"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="FTP address: Not running"
+                android:textColor="#777"
+                android:textSize="14sp"
+                android:layout_marginTop="6dp"
+                app:layout_constraintTop_toBottomOf="@id/ftp_transfer_list"
+                app:layout_constraintStart_toStartOf="@id/ftp_title"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

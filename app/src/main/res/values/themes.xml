@@ -1,0 +1,31 @@
+<resources>
+    <!-- ⭐ Main App Theme -->
+    <style name="Theme.Files" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/purple_200</item>
+        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <item name="colorOnPrimary">@color/black</item>
+
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorSecondaryVariant">@color/teal_200</item>
+        <item name="colorOnSecondary">@color/black</item>
+
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+
+        <!-- ⭐ ADD THESE SURFACE COLORS TO FIX THE CRASH -->
+        <item name="colorSurface">@color/card_background</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="colorOnSurfaceVariant">@color/colorOnSurfaceVariant</item>
+
+        <!-- Optional but recommended -->
+        <item name="android:colorBackground">@color/background_gray</item>
+    </style>
+
+    <!-- ⭐ Splash Theme (No postSplashScreenTheme here) -->
+    <style name="Theme.Files.Splash" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- System-controlled splash background -->
+        <item name="android:windowBackground">@drawable/bg_splash_gradient</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+</resources>
