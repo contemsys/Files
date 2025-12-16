@@ -120,4 +120,3 @@ public class BoardingActivity extends AppCompatActivity {
         finish();
     }
 }
-//test
